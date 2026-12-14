@@ -70,21 +70,24 @@ typedef NS_ENUM(NSInteger, XGSettingsRow) {
 
     XGStore *st = [XGStore shared];
     switch (row) {
-        case XGRowApiBase:
+        case XGRowApiBase: {
             cell.textLabel.text = @"接口地址";
             cell.detailTextLabel.text = st.apiBase.length ? st.apiBase : @"未填写";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
-        case XGRowApiKey:
+        }
+        case XGRowApiKey: {
             cell.textLabel.text = @"API Key";
             cell.detailTextLabel.text = st.apiKey.length ? @"已填写" : @"未填写";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
-        case XGRowChatModel:
+        }
+        case XGRowChatModel: {
             cell.textLabel.text = @"模型";
             cell.detailTextLabel.text = st.chatModel.length ? st.chatModel : @"未填写";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
+        }
         case XGRowStream: {
             cell.textLabel.text = @"流式输出";
             cell.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -94,26 +97,30 @@ typedef NS_ENUM(NSInteger, XGSettingsRow) {
             cell.accessoryView = sw;
             break;
         }
-        case XGRowImageBase:
+        case XGRowImageBase: {
             cell.textLabel.text = @"接口地址";
             cell.detailTextLabel.text = st.imageBase.length ? st.imageBase : @"跟随对话";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
-        case XGRowImageKey:
+        }
+        case XGRowImageKey: {
             cell.textLabel.text = @"API Key";
             cell.detailTextLabel.text = st.imageKey.length ? @"已填写" : @"跟随对话";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
-        case XGRowImageModel:
+        }
+        case XGRowImageModel: {
             cell.textLabel.text = @"模型";
             cell.detailTextLabel.text = st.imageModel.length ? st.imageModel : @"gpt-image-1";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
-        case XGRowVersion:
+        }
+        case XGRowVersion: {
             cell.textLabel.text = @"版本";
             cell.detailTextLabel.text = [NSString stringWithFormat:@"%@ (%@)", [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.0.0", [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"1"];
             cell.selectionStyle = UITableViewCellSelectionStyleNone;
             break;
+        }
     }
     return cell;
 }
@@ -130,26 +137,33 @@ typedef NS_ENUM(NSInteger, XGSettingsRow) {
     XGSettingsRow row = (XGSettingsRow)[rows[indexPath.row] integerValue];
     XGStore *st = [XGStore shared];
     switch (row) {
-        case XGRowApiBase:
+        case XGRowApiBase: {
             [self editTitle:@"接口地址" message:@"OpenAI 兼容地址，带 /v1 结尾也可以。" current:st.apiBase secure:NO keyboard:UIKeyboardTypeURL save:^(NSString *v) { st.apiBase = v; }];
             break;
-        case XGRowApiKey:
+        }
+        case XGRowApiKey: {
             [self editTitle:@"API Key" message:@"只保存在这台手机上。" current:st.apiKey secure:YES keyboard:UIKeyboardTypeDefault save:^(NSString *v) { st.apiKey = v; }];
             break;
-        case XGRowChatModel:
+        }
+        case XGRowChatModel: {
             [self editTitle:@"模型" message:@"要和上面接口地址匹配，例如 gpt-4o、deepseek-chat。" current:st.chatModel secure:NO keyboard:UIKeyboardTypeDefault save:^(NSString *v) { st.chatModel = v; }];
             break;
-        case XGRowImageBase:
+        }
+        case XGRowImageBase: {
             [self editTitle:@"生图接口地址" message:@"留空就跟随对话模型的地址。" current:st.imageBase secure:NO keyboard:UIKeyboardTypeURL save:^(NSString *v) { st.imageBase = v; }];
             break;
-        case XGRowImageKey:
+        }
+        case XGRowImageKey: {
             [self editTitle:@"生图 API Key" message:@"留空就跟随对话模型的 Key。" current:st.imageKey secure:YES keyboard:UIKeyboardTypeDefault save:^(NSString *v) { st.imageKey = v; }];
             break;
-        case XGRowImageModel:
+        }
+        case XGRowImageModel: {
             [self editTitle:@"生图模型" message:@"例如 gpt-image-1、dall-e-3、flux。" current:st.imageModel secure:NO keyboard:UIKeyboardTypeDefault save:^(NSString *v) { st.imageModel = v; }];
             break;
-        default:
+        }
+        default: {
             break;
+        }
     }
 }
 
