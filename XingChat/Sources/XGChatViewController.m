@@ -283,8 +283,8 @@
 }
 
 - (void)refreshLastCell {
-    NSTimeInterval现在 = [[NSDate date] timeIntervalSince1970];
-    if (现在 - self.lastHeightReload < 0.07) {
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (now - self.lastHeightReload < 0.07) {
         NSIndexPath *ip = [NSIndexPath indexPathForRow:self.messages.count - 1 inSection:0];
         XGMessageCell *cell = (XGMessageCell *)[self.tableView cellForRowAtIndexPath:ip];
         if (cell) {
@@ -294,7 +294,7 @@
         [self maybeScrollDuringStream];
         return;
     }
-    self.lastHeightReload = 现在;
+    self.lastHeightReload = now;
     [UIView performWithoutAnimation:^{
         [self.tableView beginUpdates];
         [self.tableView endUpdates];

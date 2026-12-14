@@ -34,14 +34,23 @@
 @property (nonatomic) NSTimeInterval lastHeightReload;
 @property (nonatomic) BOOL observing;
 
-- (void)setupInput;
-- (void)updateInputLayoutAnimated:(BOOL)animated;
-- (void)updateSendButton;
+// ---- 主实现（XGChatViewController.m）里定义、输入区会调用的方法 ----
 - (void)sendTapped;
+- (void)stopGenerating;
+- (void)runChat:(NSArray *)history;
+- (void)runImageGeneration:(NSString *)prompt;
+- (void)finishWithMessage:(XGMessage *)msg error:(NSError *)error;
+- (void)showAlert:(NSString *)title message:(NSString *)message;
 - (void)refreshLastCell;
 - (void)scrollToBottomAnimated:(BOOL)animated;
 - (void)saveHistory;
 - (void)updateEmptyState;
+
+// ---- 输入区（XGChatInput.m）里定义、主实现会调用的方法 ----
+- (void)setupInput;
+- (void)updateInputLayoutAnimated:(BOOL)animated;
+- (void)updateSendButton;
+- (void)observeKeyboard:(BOOL)on;
 - (void)dismissKeyboard;
 
 @end
