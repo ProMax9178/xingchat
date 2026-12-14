@@ -27,12 +27,31 @@ FLAGS=(-target "$TARGET" -isysroot "$SDK_PATH" -fobjc-arc -O2
 
 echo "== 图标 =="
 mkdir -p build/icons
+NEED_ICONS=0
 if [ ! -f build/icons/AppIcon1024.png ] || [ ! -f build/icons/AppIcon120.png ] || [ ! -f build/icons/AppIcon180.png ]; then
-  for sz in 120 180 1024; do
-    ICON_SIZE=$sz node tools/mkicons.mjs "build/icons/AppIcon${sz}.png" >/dev/null
-  done
+  NEED_ICONS=1
 fi
-ls -l build/icons
+if [ "$NEED_ICONS" = "1" ]; then
+  if command -v node >/dev/null 2>&1; then
+    echo "  用 node 生成"
+    for sz in 120 180 1024; do
+      ICON_SIZE=$sz node tools/mkicons.mjs "build/icons/AppIcon${sz}.png" >/dev/null
+    done
+  elif command -v python3 >/dev/null 2>&1; then
+    echo "  用 python3 生成"
+    for sz in 120 180 1024; do
+      python3 tools/mkicons.py $sz "build/icons/AppIcon${sz}.png" >/dev/null
+    done
+  elif command -v python >/dev/null 2>&1; then
+    echo "  用 python 生成"
+    for sz in 120 180 1024; do
+      python tools/mkicons.py $sz "build/icons/AppIcon${sz}.png" >/dev/null
+    done
+  else
+    echo "  没有 node/python，跳过图标（也能装，只是桌面图标是空白）"
+  fi
+fi
+ls -l build/icons || true
 
 echo "== 编译 =="
 rm -rf build/obj
@@ -60,9 +79,11 @@ mkdir -p "$APP"
 cp "build/$NAME" "$APP/"
 cp Info.plist "$APP/"
 printf 'APPL????' > "$APP/PkgInfo"
-cp build/icons/AppIcon120.png "$APP/AppIcon60x60@2x.png"
-cp build/icons/AppIcon180.png "$APP/AppIcon60x60@3x.png"
-cp build/icons/AppIcon1024.png "$APP/AppIcon1024.png"
+if [ -f build/icons/AppIcon120.png ]; then
+  cp build/icons/AppIcon120.png "$APP/AppIcon60x60@2x.png"
+  cp build/icons/AppIcon180.png "$APP/AppIcon60x60@3x.png"
+  cp build/icons/AppIcon1024.png "$APP/AppIcon1024.png"
+fi
 chmod +x "$APP/$NAME"
 ls -lh "$APP"
 
